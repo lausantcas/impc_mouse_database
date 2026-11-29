@@ -58,7 +58,7 @@ use database11; -- uses the database for the creation of the tables
 -- 	mouse_gene_jt
 create table if not exists mouse_gene_jt (
 	mouse_gene_pk INTEGER not null auto_increment unique,
-	mouse_gene_name_symbol VARCHAR(13) not null unique, -- max value taken from SOP
+	mouse_gene_name_symbol VARCHAR(16) not null unique, -- max value from bespokeTask_hml for a mouse gene
 	primary KEY(mouse_gene_pk)
 );
 
@@ -78,6 +78,7 @@ create table if not exists DO_association_jt (
 --	collaborator_query_gene
 create table if not exists collaborator_query_gene (
 	query_gene_pk INTEGER not null auto_increment unique,
+	collab_query_gene VARCHAR(16) not null unique,
 	mouse_gene_pk INTEGER not null,
 	primary key (query_gene_pk),
 	foreign key(mouse_gene_pk) references mouse_gene_jt(mouse_gene_pk)
@@ -329,9 +330,9 @@ create table if not exists species_homology (
 	species_homology_pk INTEGER not null auto_increment unique,
 	mouse_pk INTEGER not null,
 	last_common_ancestor_pk INTEGER,
-	species_name VARCHAR(100) not null,
-	species_gene_stable_ID VARCHAR(18) not null,
-	species_gene_name VARCHAR(255),
+	species_name VARCHAR(100), -- nullable for collaborator to fill in
+	species_gene_stable_ID VARCHAR(18), -- nullable for collaborator to fill in
+	species_gene_name VARCHAR(255), -- nullable for collaborator to fill in
 	primary key(species_homology_pk),
 	foreign key(mouse_pk) references mouse(mouse_pk),
 	foreign key(last_common_ancestor_pk) references last_ancestor_jt(last_ancestor_jt_pk)
