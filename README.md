@@ -16,7 +16,7 @@ Contents of this repository:
 
 
 
-## Version Control:
+## Version Control
 
 Software versions used:
 
@@ -44,7 +44,7 @@ R Packages and versions:
 - IMPCdata: 1.48.0
 
 
-## Authorship Statement for Collaborators of Project:
+## Authorship Statement for Collaborators of Project
 
 Emilia Butler-Amat and Saashi Rajiv Subramanian egressed the data and cleaned the .csv files in accordance to the SOP. Laura Santos Casas cleaned the .txt files as per the SOP. Laura designed and created the SQL database schema and loaded the data. Gabriele Prasceviciute designed and coded the R Shiny and statistical plots and visualisation analysis.
 
