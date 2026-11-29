@@ -242,7 +242,6 @@ cat('Number of mouse_life_stage items lost: ', sum(is.na(analysis_table_unclean$
 lacz_cols <- str_subset(names(analysis_table), "^lacz")
 analysis_table %>% summarise(across(all_of(lacz_cols), ~ sum(str_detect(.x, "[0-9]"), na.rm = TRUE))) #no numbers in any row of all lacz columns
 
-
 analysis_table <- analysis_table %>% mutate(across(all_of(lacz_cols), ~ replace_clean(.x, standard = lacz)))
 #Check number of non-NA and non-SOP items left:
 analysis_table %>%
@@ -377,9 +376,8 @@ analysis_table <- analysis_table %>%
   dplyr::select(-SYMBOL)
 
 #check all gene symbols are acceptable length
-analysis_table %>%
-  filter(between(str_length(gene_symbol), min["gene_symbol"], max["gene_symbol"])) %>%
-  nrow() == nrow(analysis_table)#TRUE
+all(between(str_length(analysis_table$gene_symbol),
+             min["gene_symbol"], max["gene_symbol"]), na.rm = TRUE) #TRUE
 
 #check all gene symbols in analysis_table correspond to accession id
 unmatched_symbols <- get_unmatched(analysis_table, id_synonyms)
@@ -395,7 +393,7 @@ inconsistent <- analysis_table %>%
 
 nrow(inconsistent) == 0 #FALSE
 
-#replace these rows in analysis_id with main gene symbol from MGI
+#replace these rows in analysis_table with main gene symbol from MGI
 symbol_lookup <- id_synonyms %>% distinct(MGI, SYMBOL)
 analysis_table <- analysis_table %>%
   left_join(symbol_lookup, by = c("gene_accession_id" = "MGI")) %>%
@@ -403,7 +401,7 @@ analysis_table <- analysis_table %>%
                                SYMBOL, gene_symbol)) %>%
   dplyr::select(-SYMBOL)
 
-#check for remaining inconsitencies:
+#check for remaining inconsistencies:
 inconsistent <- analysis_table %>%
   group_by(gene_accession_id) %>%
   summarise(n_symbols = n_distinct(gene_symbol), .groups = "drop") %>%
@@ -549,7 +547,9 @@ bad_lab <- analysis_table %>%
 
 sum(is.na(analysis_table_unclean$allele_symbol)) ==  sum(is.na(analysis_table_unclean$allele_symbol)) #TRUE
 
-
+#check all allele symbols correct length:
+all(between(str_length(analysis_table$allele_symbol),
+            min["allele_symbol"], max["allele_symbol"]), na.rm = TRUE) #TRUE
 
 
 #capitalise parameter_id, remove any non "_" special characters, and remove duplicate, leading and trailing "_"
@@ -560,16 +560,15 @@ analysis_table <- analysis_table %>%
   str_replace_all("_{2,}", "_") %>%
   str_remove_all("^_+|_+$"))
   
-#check parameter ids all correct length
-bad_param_id_length <- analysis_table %>%
-  filter(str_length(parameter_id) < 15 | str_length(parameter_id) > 20) #zero
+#check parameter_id  correct length
+all(between(str_length(analysis_table$parameter_id),
+            min["parameter_id"], max["parameter_id"]), na.rm = TRUE) #TRUE
 
-
-bad_param_name_length <- analysis_table %>%
-  filter(str_length(parameter_name) > 200) #zero
+#check parameter_name correct length
+all(between(str_length(analysis_table$parameter_name),
+            min["parameter_name"], max["parameter_name"]), na.rm = TRUE) #TRUE
 
 #checking parameter_id is correct based on parameter_name:
-
 #select unique parameter ids
 get_distinct_param_id <- function(analysis_table) {
   param_id_distinct <- analysis_table %>%
