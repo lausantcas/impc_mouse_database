@@ -12,7 +12,7 @@ Contents of this repository:
 
 3. scripts/
 
-   Contains all scripts including the script for cleaning the .csv files, cleaning the .txt files, the database creation, loading data into database, database queries, and the R Shiny dashboard.
+   Contains all scripts including the script for cleaning the .csv files, cleaning the .txt files, the database creation, loading data into database, database queries, database dump file, and the R code for the Shiny dashboard and plots.
 
 
 
