@@ -20,10 +20,10 @@ Contents of this repository:
 
 Software versions used:
 
-- R:
-- RStudio:
+- R: R version 4.6.1 (2026-06-24 ucrt) -- "Happy Hop"
+- RStudio: 2026.10.1 Build 239 (2026.10.1.239), "Blue Mistflower" Release (0b06695c, 2026-10-23) for windows
 - DBeaver:
-- MySQL:
+- MySQL: mysql  Ver 9.7.2 for Win64 on x86_64 (MySQL Community Server - GPL)
 
 R Packages and versions:
 - tidyverse:
@@ -32,3 +32,21 @@ R Packages and versions:
 - shiny:
 - DBI:
 - RMariaDB:
+- ggplot2:
+- stringr:
+- purrr:
+- tidyr:
+- data.table:
+- tibble:
+- BiocManager:
+- org.Mm.eg.db:
+- AnnotationDbi:
+- IMPCdata:
+
+
+
+
+
+
+
+
