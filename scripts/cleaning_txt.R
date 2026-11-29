@@ -21,13 +21,16 @@ setwd("~/Documents/UNI/KCL/DATA CLEANING & MANAGEMENT/COURSEWORK/R_CODE")
 # 1. IMPC_PARAMETER_DESCRIPTION.TXT FILE CLEANING
 ##############################################################################################################################################################
 
-impc_parameter <- read_delim("IMPC_parameter_description.txt", delim = ",") #imports into R and states that separated values by commas
+impc_parameter <- read_delim("./ORIGINAL_FILES/IMPC_parameter_description.txt", delim = ",") #imports into R and states that separated values by commas
 
 impc_parameter_clean <- impc_parameter %>%
   mutate(across(where(is.character), str_squish)) #trim any extra spaces stored in the values in the data points
 
 impc_parameter_clean <- impc_parameter_clean %>%
-  mutate(across(c(name, description), ~ na_if(.x, "NA"))) #changes any NA strings to actual NA values -> blanks not done as this may have purposely been left blank
+  mutate(across(c(name, description), ~ na_if(.x, "NA"))) #changes any NA strings to actual NA values
+
+impc_parameter_clean <- impc_parameter_clean %>%
+  mutate(across(c(name, description), ~ na_if(.x, ""))) #changes any blank values to NA <- allows for SQL to later on identify as NULL
 
 
 #COLUMN 1 - impcParameterOrigId
@@ -71,7 +74,7 @@ write_csv(impc_parameter_clean, "impc_parameter_description_clean.csv") #create 
 # 2. IMPC_PROCEDURE.TXT FILE CLEANING
 ##############################################################################################################################################################
 
-impc_procedure <- read_delim("IMPC_procedure.txt", delim = ",") #imports into R and states that separated values by commas
+impc_procedure <- read_delim("./ORIGINAL_FILES/IMPC_procedure.txt", delim = ",") #imports into R and states that separated values by commas
 
 impc_procedure_clean <- impc_procedure %>%
   mutate(across(where(is.character), str_squish)) #trim any extra spaces stored in the values in the string
@@ -79,6 +82,9 @@ impc_procedure_clean <- impc_procedure %>%
 
 impc_procedure_clean <- impc_procedure_clean %>%
   mutate(across(c(name, description), ~ na_if(.x, "NA"))) #changes any NA strings to actual NA values
+
+impc_procedure_clean <- impc_procedure_clean %>%
+  mutate(across(c(name, description), ~ na_if(.x, ""))) #changes any blank values to NA <- allows for SQL to later on identify as NULL
 
 
 #COLUMN 1 - name
@@ -117,13 +123,16 @@ write_csv(impc_procedure_clean, "impc_procedure_clean.csv") #create cleaned csv 
 # 3. BESPOKETASK_HML.TXT FILE CLEANING
 ##############################################################################################################################################################
 
-bespokeTask <- read_delim("bespokeTask_hml.txt", delim = "\t") #imports into R and states that separated values by tab
+bespokeTask <- read_delim("./ORIGINAL_FILES/bespokeTask_hml.txt", delim = "\t") #imports into R and states that separated values by tab
 
 bespokeTask_clean <- bespokeTask %>%
   mutate(across(where(is.character), str_squish)) #trim any extra spaces stored in the values in the data points
 
 bespokeTask_clean <- bespokeTask_clean %>%
   mutate(across(where(is.character), ~ na_if(.x, "NA"))) #changes any NA strings to actual NA values
+
+bespokeTask_clean <- bespokeTask_clean %>%
+  mutate(across(where(is.character), ~ na_if(.x, ""))) #changes any blank values to NA <- allows for SQL to later on identify as NULL
 
 
 #COLUMN 1 - Gene Stable ID (mouse)
@@ -228,7 +237,7 @@ columns_disease = c("Human Gene Symbol", "Human Gene Name", "HGNC ID for human g
                  "DO term name associated with human gene", "DO term ID associated with human gene", 
                  "Mouse genotype IDs associated with DO term", "Mouse Gene", "MGI Mouse Gene ID") #column names taken from top of DISEASE_INFORMATION.TXT comments
 
-disease_info <- read_delim("Disease_information.txt", delim = "\t", comment = "#", col_names = columns_disease)
+disease_info <- read_delim("./ORIGINAL_FILES/Disease_information.txt", delim = "\t", comment = "#", col_names = columns_disease)
 
 
 disease_info_clean <- disease_info %>%
@@ -237,6 +246,9 @@ disease_info_clean <- disease_info %>%
 
 disease_info_clean <- disease_info_clean %>%
   mutate(across(where(is.character), ~ na_if(.x, "NA"))) #changes any NA strings to actual NA values
+
+disease_info_clean <- disease_info_clean %>%
+  mutate(across(where(is.character), ~ na_if(.x, ""))) #changes any blanks to NA values <- allows for SQL to later on identify as NULL
 
 
 #COLUMN 1 - Human Gene Symbol

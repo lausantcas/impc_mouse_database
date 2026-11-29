@@ -137,7 +137,7 @@ create table if not exists allele_symbol (
 --	strain_name
 create table if not exists strain_name (
 	strain_name_pk INTEGER not null auto_increment unique,
-	strain_name VARCHAR(25) not null unique, -- max value taken from SOP
+	strain_name VARCHAR(25) unique, -- max value taken from SOP, some NAs so nullable
 	primary key(strain_name_pk)
 );
 
@@ -246,7 +246,7 @@ create table if not exists analysis_table (
 	gene_accession_ID_MGI_pk INTEGER not null,
 	allele_symbol_pk INTEGER,
 	strain_name_pk INTEGER,
-	p_value FLOAT,
+	p_value FLOAT, -- nullable due to NAs in the dataset
 	parameter_name VARCHAR(200), -- max value taken from SOP
 	mouse_life_stage_pk INTEGER,
 	primary key(analysisID),
@@ -341,17 +341,17 @@ create table if not exists species_homology (
 create table if not exists lacZ (
 	lacZ_pk INTEGER not null auto_increment unique, -- chose to not use analysis ID as primary key here for a more robust database and for scalability
 	analysisID VARCHAR(15) not null unique, -- max value taken from SOP -> this also maps 1-to-1 to analysis_table
-	lacz_blood INTEGER,
-	lacz_brain INTEGER,
-	lacz_colon INTEGER,
-	lacz_eye INTEGER,
-	lacz_heart INTEGER,
-	lacz_kidney INTEGER,
-	lacz_liver INTEGER,
-	lacz_lung INTEGER,
-	lacz_skeletal_muscle INTEGER,
-	lacz_skin INTEGER,
-	lacz_vascular_system INTEGER,
+	lacz_blood INTEGER, -- nullable due to NAs in the dataset
+	lacz_brain INTEGER, -- nullable due to NAs in the dataset
+	lacz_colon INTEGER, -- nullable due to NAs in the dataset
+	lacz_eye INTEGER, -- nullable due to NAs in the dataset
+	lacz_heart INTEGER, -- nullable due to NAs in the dataset
+	lacz_kidney INTEGER, -- nullable due to NAs in the dataset
+	lacz_liver INTEGER, -- nullable due to NAs in the dataset
+	lacz_lung INTEGER, -- nullable due to NAs in the dataset
+	lacz_skeletal_muscle INTEGER, -- nullable due to NAs in the dataset
+	lacz_skin INTEGER, -- nullable due to NAs in the dataset
+	lacz_vascular_system INTEGER, -- nullable due to NAs in the dataset
 	primary key(lacZ_pk),
 	foreign key(lacz_blood) references lacZ_status(lacZ_status_pk),
 	foreign key(lacz_brain) references lacZ_status(lacZ_status_pk),
