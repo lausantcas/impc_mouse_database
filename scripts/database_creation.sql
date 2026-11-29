@@ -80,7 +80,7 @@ create table if not exists collaborator_query_gene (
 	query_gene_pk INTEGER not null auto_increment unique,
 	mouse_gene_pk INTEGER not null,
 	primary key (query_gene_pk),
-	foreign key(mouse_gene_pk) references mouse_gene_jt(mouse_gene_pk) -- foreign key connects back to primary key from mouse_gene_jt
+	foreign key(mouse_gene_pk) references mouse_gene_jt(mouse_gene_pk)
 );
 
 --	last_common_ancestor
@@ -137,7 +137,7 @@ create table if not exists allele_symbol (
 --	strain_name
 create table if not exists strain_name (
 	strain_name_pk INTEGER not null auto_increment unique,
-	strain_name VARCHAR(25) unique, -- max value taken from SOP, some NAs so nullable
+	strain_name VARCHAR(25) not null unique, -- max value taken from SOP
 	primary key(strain_name_pk)
 );
 
@@ -256,7 +256,7 @@ create table if not exists analysis_table (
 	foreign key(allele_symbol_pk) references allele_symbol(allele_symbol_pk),
 	foreign key(strain_name_pk) references strain_name(strain_name_pk),
 	foreign key(mouse_life_stage_pk) references mouse_life_stage(mouse_life_stage_pk),
-	constraint check_Pvalue check (p_value >= 0 and p_value <= 1) -- limits p_value to betwen 0 and 1
+	constraint check_Pvalue check (p_value >= 0 and p_value <= 1) -- limits p_value to betwen 0 and 1 (inclusive)
 );
 
 --	IMPC_procedure
