@@ -27,7 +27,7 @@ Software versions used:
 
 R Packages and versions:
 - AnnotationDbi: 1.74.0
-- BiocManager: 1.30.27
+- Bioconductor: 3.23 (BiocManager 1.30.27)
 - data.table: 1.18.6.1
 - DBI: 1.3.0
 - dplyr: 1.2.1
