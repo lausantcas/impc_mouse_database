@@ -22,31 +22,29 @@ Software versions used:
 
 - R: R version 4.6.1 (2026-06-24 ucrt) -- "Happy Hop"
 - RStudio: 2026.10.1 Build 239 (2026.10.1.239), "Blue Mistflower" Release (0b06695c, 2026-10-23) for windows
-- DBeaver:
+- DBeaver: Version 26.2.3.202610181708
 - MySQL: mysql  Ver 9.7.2 for Win64 on x86_64 (MySQL Community Server - GPL)
 
 R Packages and versions:
-- tidyverse:
-- readr:
-- dyplr:
-- shiny:
-- DBI:
-- RMariaDB:
-- ggplot2:
-- stringr:
-- purrr:
-- tidyr:
-- data.table:
-- tibble:
-- BiocManager:
-- org.Mm.eg.db:
-- AnnotationDbi:
-- IMPCdata:
+- tidyverse: 2.0.0
+- readr: 2.2.0
+- dplyr: 1.2.1
+- shiny: 1.14.0
+- DBI: 1.3.0
+- RMariaDB: 1.3.5
+- ggplot2: 4.0.3
+- stringr: 1.6.0
+- purrr: 1.2.2
+- tidyr: 1.3.2
+- data.table: 1.18.6.1
+- tibble: 3.3.1
+- BiocManager: 1.30.27
+- org.Mm.eg.db: 3.24.6
+- AnnotationDbi: 1.74.0
+- IMPCdata: 1.48.0
 
 
+## Authorship Statement for Collaborators of Project:
 
-
-
-
-
+Emilia Butler-Amat and Saashi Rajiv Subramanian egressed the data and cleaned the .csv files in accordance to the SOP. Laura Santos Casas cleaned the .txt files as per the SOP. Laura designed and created the SQL database schema and loaded the data. Gabriele Prasceviciute designed and coded the R Shiny and statistical plots and visualisation analysis.
 
