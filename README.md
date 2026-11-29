@@ -26,22 +26,22 @@ Software versions used:
 - MySQL: mysql  Ver 9.7.2 for Win64 on x86_64 (MySQL Community Server - GPL)
 
 R Packages and versions:
-- tidyverse: 2.0.0
-- readr: 2.2.0
-- dplyr: 1.2.1
-- shiny: 1.14.0
-- DBI: 1.3.0
-- RMariaDB: 1.3.5
-- ggplot2: 4.0.3
-- stringr: 1.6.0
-- purrr: 1.2.2
-- tidyr: 1.3.2
-- data.table: 1.18.6.1
-- tibble: 3.3.1
-- BiocManager: 1.30.27
-- org.Mm.eg.db: 3.24.6
 - AnnotationDbi: 1.74.0
+- BiocManager: 1.30.27
+- data.table: 1.18.6.1
+- DBI: 1.3.0
+- dplyr: 1.2.1
+- ggplot2: 4.0.3
 - IMPCdata: 1.48.0
+- org.Mm.eg.db: 3.24.6
+- purrr: 1.2.2
+- readr: 2.2.0
+- RMariaDB: 1.3.5
+- shiny: 1.14.0
+- stringr: 1.6.0
+- tibble: 3.3.1
+- tidyr: 1.3.2
+- tidyverse: 2.0.0
 
 
 ## Authorship Statement for Collaborators of Project
