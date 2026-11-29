@@ -8,7 +8,7 @@ Contents of this repository:
 
 2. metadata/
 
-   Contains all final cleaned .csv files and relevant files for the project.
+   Contains all final cleaned .csv files and relevant data files for the project.
 
 3. scripts/
 
