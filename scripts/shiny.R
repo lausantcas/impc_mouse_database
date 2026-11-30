@@ -1,5 +1,4 @@
 
-
 library(shiny)
 library(ggplot2)
 library(tidyr)
@@ -99,22 +98,34 @@ dim(cluster_matrix)
 
 # cap -log10(p) at 10 for clustering to reduce their influence on clustering 
 #replace missing valyes with 0  so untested phenotype has no association 
-cluster_matrix[cluster_matrix > 10] <- 10   
-cluster_matrix[is.na(cluster_matrix)] <- 0  
 
-genotype_distance <- dist(cluster_matrix)
+# Cap strong associations and replace missing values with 0
+cluster_matrix[cluster_matrix > 5] <- 5
+cluster_matrix[is.na(cluster_matrix)] <- 0
 
-#heirachical clustering Ward's method
+# Reduce influence of large values
+cluster_matrix <- sqrt(cluster_matrix)
+
+# Remove genotypes with no signal
+cluster_matrix <- cluster_matrix[
+  rowSums(cluster_matrix) > 0, , drop = FALSE]
+
+# Normalise genotype profiles
+cluster_norm <- cluster_matrix / sqrt(rowSums(cluster_matrix^2))
+
+# Calculate distances and Hierachical clustering using Wards method
+genotype_distance <- dist(cluster_norm)
 genotype_clusters <- hclust(genotype_distance, method = "ward.D2")
-pca <- prcomp(cluster_matrix)
 
-# percentage of variance
-var_exp <- round(100 * pca$sdev^2 / sum(pca$sdev^2),1)
+# PCA
+pca <- prcomp(cluster_norm)
 
-#PCA results as a dataframe 
+# Percentage of variance
+var_exp <- round(100 * pca$sdev^2 / sum(pca$sdev^2), 1)
+
+# PCA results as a dataframe
 pca_data <- as.data.frame(pca$x[, 1:2])
 pca_data$genotype <- rownames(pca_data)
-
 
 #overview tab with a significant phenotype summary
 #show what knockouts have highest numb. of significant phenotypes
@@ -152,9 +163,7 @@ ui <- fluidPage(
           choices = NULL,
           options = list(
             placeholder = "Start typing genotype here",
-            maxOptions = 100
-          )
-        ),
+            maxOptions = 100)),
         
         selectizeInput(
           inputId = "phenotype",
@@ -162,36 +171,28 @@ ui <- fluidPage(
           choices = phenotypes,
           options = list(
             placeholder = "Start typing phenotype here",
-            maxOptions = 100
-          )
-        ),
+            maxOptions = 100)),
         
         sliderInput(
           inputId = "topN",
           label = "Number of results to show:",
-          min = 5, max = 200, value = 20, step = 5
-        ),
+          min = 5, max = 200, value = 20, step = 5),
         
         sliderInput(
           inputId = "k",
           label = "Number of clusters",
-          min = 2, max = 10, value = 5
-        ),
+          min = 2, max = 10, value = 5),
         
         # NEW HEATMAP SLIDERS
         sliderInput(
           inputId = "heatmapRows",
           label = "Genotypes per cluster:",
-          min = 3, max = 20, value = 5
-        ),
+          min = 3, max = 20, value = 5),
         
         sliderInput(
           inputId = "heatmapCols",
           label = "Number of phenotypes:",
-          min = 5, max = 20, value = 20, step = 5
-        )
-        
-      ),
+          min = 5, max = 20, value = 20, step = 5)),
       
       mainPanel(
         width = 10,
@@ -205,14 +206,12 @@ ui <- fluidPage(
             "Clusters",
             plotOutput("clusterPlot", height = "600px"),
             h4("Genotypes assigned to each cluster"),
-            tableOutput("clusterTable")
-          ),
+            tableOutput("clusterTable")),
           
           tabPanel(
             "Gene Heatmap",
             h4("Gene clustering heatmap"),
-            plotOutput("clusterHeatmap", height = "1400px", width = "100%")
-          ),
+            plotOutput("clusterHeatmap", height = "800px", width = "100%")),
           
           tabPanel("Dataset Overview", uiOutput("overviewPlotUI"))
         
@@ -243,22 +242,19 @@ sig_colours <- c(
   output$genotypePlotUI <- renderUI({
     plotOutput(
       "genotypePlot",
-      height = paste0(max(600, input$topN * 20), "px")
-    )
+      height = paste0(max(600, input$topN * 20), "px"))
   })
   
   output$phenotypePlotUI <- renderUI({
     plotOutput(
       "phenotypePlot",
-      height = paste0(max(600, input$topN * 20), "px")
-    )
+      height = paste0(max(600, input$topN * 20), "px"))
   }) 
   
   output$overviewPlotUI <- renderUI({
     plotOutput(
       "overviewPlot",
-      height = paste0(max(600, input$topN * 20), "px")
-    )
+      height = paste0(max(600, input$topN * 20), "px"))
   })
   
   
@@ -401,29 +397,24 @@ phenotype_variance <- apply(cluster_matrix, 2, var)
 selected_phenotypes <- names(sort(phenotype_variance, decreasing = TRUE))[1:min(input$heatmapCols, ncol(cluster_matrix))]
     
 # Create all genotype and phenotype combinations
-heatmap_plot_data <- expand.grid(genotype = selected_genotypes,parameter_name = selected_phenotypes
-    )
+heatmap_plot_data <- expand.grid(genotype = selected_genotypes,parameter_name = selected_phenotypes)
     
 # Add the p-values
 heatmap_plot_data <- merge(heatmap_plot_data, heatmap_data[, c("genotype", "parameter_name", "pvalue")],
       by = c("genotype", "parameter_name"),
       all.x = TRUE,
-      sort = FALSE
-    )
+      sort = FALSE)
     
 # Add cluster information
 heatmap_plot_data$Cluster <- factor(paste("Cluster", cluster[heatmap_plot_data$genotype]),
-      levels = paste("Cluster", seq_len(input$k))
-    )
+      levels = paste("Cluster", seq_len(input$k)))
     
 # Format p-values for boxes
 heatmap_plot_data$label <- ifelse(is.na(heatmap_plot_data$pvalue),"",
       formatC(
         heatmap_plot_data$pvalue,
         format = "e",
-        digits = 1
-      )
-    )
+        digits = 1) )
     
 # Order genotypes and phenotypes
 heatmap_plot_data$genotype <- factor(heatmap_plot_data$genotype,levels = rev(selected_genotypes))
@@ -499,8 +490,6 @@ overview_data <- head(significant_counts,input$topN)
 
         })
 }
-
-
 
 # Run the application 
 shinyApp(ui = ui, server = server)
