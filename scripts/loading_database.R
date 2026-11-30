@@ -345,14 +345,15 @@ append_rows("lacZ", lacz_in) #add data using the primary keys into SQL database
 #parameter_group
   #each group is defined by a rule: a word pattern in the parameter name (naming similarity) and/or a procedure code inside the parameter ID (test similarity), e.g. IMPC_OFD_022_001 -> OFD = Open Field
 group_rules <- data.frame(
-  group_name = c("Weight", "Images", "Brain", "Heart", "Eye", "Behaviour"),
+  group_name = c("Weight", "Images", "Brain", "Heart", "Eye", "Behaviour", "Glands"),
   group_description = c(
     "Parameter name contains 'weight' (body, organ and weight-normalised measurements)",
     "Parameter name contains 'image' (X-ray, LacZ, ophthalmoscopy, waveform and other images)",
     "Parameter name contains 'brain' (brain, forebrain, midbrain, hindbrain, brainstem)",
     "Heart or cardiac in the name, or ECG / Echo / Heart Weight procedures",
     "Eye structure words in the name, or Eye Morphology procedure",
-    "Open field, light-dark, startle, fear conditioning, Y-maze and formalin procedures or matching names"
+    "Open field, light-dark, startle, fear conditioning, Y-maze and formalin procedures or matching names",
+    "Parameter name contains 'gland' or names a gland (thyroid, adrenal, pituitary, pancreas, salivary, mammary, prostate, Harderian)"
   ),
   name_pattern = c(
     "weight",
@@ -360,9 +361,10 @@ group_rules <- data.frame(
     "brain",
     "heart|cardiac",
     "\\beye\\b|retina|lens|cornea|ophthalm",
-    "open field|light.?dark|startle|fear|y.?maze|rears|holepoke"
+    "open field|light.?dark|startle|fear|y.?maze|rears|holepoke",
+    "gland|thyroid|adrenal|pituitar|pancrea|salivary|mammary|prostate|harderian"
   ),
-  code_pattern = c(NA, NA, NA, "^(ECG|ECH|HWT)$", "^EYE$", "^(OFD|LDT|ACS|FEA|YMZ|FOR)$") #NA = group is by name only
+  code_pattern = c(NA, NA, NA, "^(ECG|ECH|HWT)$", "^EYE$", "^(OFD|LDT|ACS|FEA|YMZ|FOR)$", NA) #NA = group is by name only
 )
 
 append_rows("parameter_group", group_rules[, c("group_name", "group_description")]) #only the SQL columns go in, the patterns are just for R
@@ -412,23 +414,6 @@ append_rows("parameter_group_member", data.frame(
 
 
 dbDisconnect(con) #disconnect from MySQL
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
 
 
 
