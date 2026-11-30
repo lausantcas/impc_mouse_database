@@ -376,7 +376,7 @@ parameter_group_lk <- dbReadTable(con, "parameter_group") #pk in column 1, group
 # 7. Populate LAYER 4 tables
 #########################################################################################################################################
 
-#parameter_group_member_jt
+#parameter_group_member
   #list every parameter ID once with its name, taking them from both the parameter description file and the analysis file
 all_params <- rbind(
   data.frame(parameter_id = impc_parameter$parameterId, parameter_name = impc_parameter$name),

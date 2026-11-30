@@ -1,6 +1,6 @@
 /*
 Contents of this script:
-1. Creation of databse
+1. Creation of database
 2. Creation of layer 0 parent tables
  	mouse_gene_jt
 3. Creation of layer 1 tables
@@ -36,7 +36,7 @@ Contents of this script:
 	lacZ	
 	parameter_group
 6. Creation of layer 4 tables
-	parameter_group_member_jt
+	parameter_group_member
 
 
 NOTE: 	everything has been created in this order and layers to ensure
