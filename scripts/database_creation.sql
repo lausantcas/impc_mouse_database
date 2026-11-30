@@ -369,15 +369,12 @@ create table if not exists lacZ (
 );
 
 --	parameter_group
--- 	-> stores the names of the groupings and the foreign keys allow for the group to link together to the parameters and relevant tables
+-- 	-> one row per group; which parameters belong to it is held in parameter_group_member
 create table if not exists parameter_group (
 	parameter_group_pk INTEGER not null auto_increment unique,
-	IMPC_par_desc_pk INTEGER,
-	IMPC_procedure_pk INTEGER,
-	group_name VARCHAR(100) unique,
-	primary key(parameter_group_pk),
-	foreign key(IMPC_par_desc_pk) references IMPC_parameter_description(IMPC_par_desc_pk),
-	foreign key(IMPC_procedure_pk) references IMPC_procedure(IMPC_procedure_pk)
+	group_name VARCHAR(100) not null unique,
+	group_description VARCHAR(255), -- how the group was defined (naming and/or test similarity)
+	primary key(parameter_group_pk)
 );
 
 
@@ -385,12 +382,14 @@ create table if not exists parameter_group (
 -- 6. Creation of layer 4 tables
 -- 
 
--- parameter_group_member_jt
+-- parameter_group_member
+-- 	-> many-to-many: a group has many parameters, and a parameter can sit in more than one group (e.g. "Heart weight" is in Weight and Heart)
 create table if not exists parameter_group_member (
 	group_member_pk INTEGER not null auto_increment unique,
 	parameter_group_pk INTEGER not null,
 	parameter_ID_pk INTEGER not null,
 	primary key(group_member_pk),
+	unique(parameter_group_pk, parameter_ID_pk), -- stops the same parameter being added to the same group twice
 	foreign key(parameter_group_pk) references parameter_group(parameter_group_pk),
 	foreign key(parameter_ID_pk) references parameterID_jt(parameter_ID_pk)
 );

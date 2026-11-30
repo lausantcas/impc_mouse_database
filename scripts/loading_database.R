@@ -343,6 +343,30 @@ append_rows("lacZ", lacz_in) #add data using the primary keys into SQL database
 
 
 #parameter_group
+  #each group is defined by a rule: a word pattern in the parameter name (naming similarity) and/or a procedure code inside the parameter ID (test similarity), e.g. IMPC_OFD_022_001 -> OFD = Open Field
+group_rules <- data.frame(
+  group_name = c("Weight", "Images", "Brain", "Heart", "Eye", "Behaviour"),
+  group_description = c(
+    "Parameter name contains 'weight' (body, organ and weight-normalised measurements)",
+    "Parameter name contains 'image' (X-ray, LacZ, ophthalmoscopy, waveform and other images)",
+    "Parameter name contains 'brain' (brain, forebrain, midbrain, hindbrain, brainstem)",
+    "Heart or cardiac in the name, or ECG / Echo / Heart Weight procedures",
+    "Eye structure words in the name, or Eye Morphology procedure",
+    "Open field, light-dark, startle, fear conditioning, Y-maze and formalin procedures or matching names"
+  ),
+  name_pattern = c(
+    "weight",
+    "image",
+    "brain",
+    "heart|cardiac",
+    "\\beye\\b|retina|lens|cornea|ophthalm",
+    "open field|light.?dark|startle|fear|y.?maze|rears|holepoke"
+  ),
+  code_pattern = c(NA, NA, NA, "^(ECG|ECH|HWT)$", "^EYE$", "^(OFD|LDT|ACS|FEA|YMZ|FOR)$") #NA = group is by name only
+)
+
+append_rows("parameter_group", group_rules[, c("group_name", "group_description")]) #only the SQL columns go in, the patterns are just for R
+parameter_group_lk <- dbReadTable(con, "parameter_group") #pk in column 1, group_name in column 2 so pk_for works
 
 
 
@@ -351,13 +375,40 @@ append_rows("lacZ", lacz_in) #add data using the primary keys into SQL database
 #########################################################################################################################################
 
 #parameter_group_member_jt
+  #list every parameter ID once with its name, taking them from both the parameter description file and the analysis file
+all_params <- rbind(
+  data.frame(parameter_id = impc_parameter$parameterId, parameter_name = impc_parameter$name),
+  data.frame(parameter_id = analysis_csvs$parameter_id, parameter_name = analysis_csvs$parameter_name)
+)
+all_params <- all_params[!is.na(all_params$parameter_id) & !duplicated(all_params$parameter_id), ] #one row per parameter ID excluding NA and duplicates
+
+  #pull the 3 letter procedure code out of the ID, e.g. "IMPC_OFD_022_001" -> "OFD", IDs without this layout get NA
+id_pattern <- "^.*_([A-Z]{3})_[0-9]+_[0-9]+$"
+all_params$code <- ifelse(grepl(id_pattern, all_params$parameter_id),
+                          sub(id_pattern, "\\1", all_params$parameter_id), NA)
+
+  #go through each group rule and collect the parameters that match it
+members <- data.frame()
+for (i in seq_len(nrow(group_rules))) {
+  rule <- group_rules[i, ]
+  hit <- grepl(rule$name_pattern, all_params$parameter_name, ignore.case = TRUE) #matches on the name
+  if (!is.na(rule$code_pattern)) {
+    hit <- hit | grepl(rule$code_pattern, all_params$code) #or matches on the procedure code
+  }
+  members <- rbind(members, data.frame(group_name = rule$group_name,
+                                       parameter_id = all_params$parameter_id[hit]))
+}
+
+append_rows("parameter_group_member", data.frame(
+  parameter_group_pk = pk_for(parameter_group_lk, members$group_name),
+  parameter_ID_pk = pk_for(parameterID_jt_lk, members$parameter_id)
+))
 
 
 
 #########################################################################################################################################
-# 8. Query data and MySQL disconnect
+# 8. MySQL disconnect
 #########################################################################################################################################
-
 
 
 dbDisconnect(con) #disconnect from MySQL
