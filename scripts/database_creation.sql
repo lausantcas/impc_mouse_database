@@ -138,7 +138,7 @@ create table if not exists allele_symbol (
 --	strain_name
 create table if not exists strain_name (
 	strain_name_pk INTEGER not null auto_increment unique,
-	strain_name VARCHAR(25) not null unique, -- max value taken from SOP
+	strain_name VARCHAR(30) not null unique, -- max value from overall dataset provided, not SOP as other txt files had larger valid values present
 	primary key(strain_name_pk)
 );
 
@@ -223,7 +223,7 @@ create table if not exists last_ancestor_jt (
 --	mouse
 create table if not exists mouse (
 	mouse_pk INTEGER not null auto_increment unique,
-	mouse_gene_pk INTEGER not null,
+	mouse_gene_pk INTEGER, -- not every gene has an MGI and vice versa so has to be nullable
 	mgi_mouse_pk INTEGER,
 	mouse_gene_stable_pk INTEGER,
 	primary key(mouse_pk),
@@ -235,7 +235,7 @@ create table if not exists mouse (
 --	lacZ_status
 create table if not exists lacZ_status (
 	lacZ_status_pk INTEGER not null auto_increment unique,
-	lacZ_status VARCHAR(19) not null unique, -- max value taken from SOP
+	lacZ_status VARCHAR(20) not null unique, -- max value from data and SOP
 	primary key (lacZ_status_pk)
 );
 
@@ -354,6 +354,7 @@ create table if not exists lacZ (
 	lacz_skin INTEGER, -- nullable due to NAs in the dataset
 	lacz_vascular_system INTEGER, -- nullable due to NAs in the dataset
 	primary key(lacZ_pk),
+	foreign key(analysisID) references analysis_table(analysisID),
 	foreign key(lacz_blood) references lacZ_status(lacZ_status_pk),
 	foreign key(lacz_brain) references lacZ_status(lacZ_status_pk),
 	foreign key(lacz_colon) references lacZ_status(lacZ_status_pk),
