@@ -1,48 +1,47 @@
-/*
-Contents of this script:
-1. Creation of database
-2. Creation of layer 0 parent tables
- 	mouse_gene_jt
-3. Creation of layer 1 tables
-	DO_association_jt
-	collaborator_query_gene
-	last_common_ancestor
-	homology_type
-	MGI_mouse_jt
-	mouse_gene_stable_id
-	parameterID_jt
-	mouse_life_stage
-	allele_symbol
-	strain_name
-	impcParameter_jt
-4. Creation of layer 2 tables
-	human_gene_stable_ID
-	mouse_genotype_ID_x_DO
-	HGNC_ID_human
-	human_gene_name
-	human_gene_symbol
-	vervet_amg_gene_name
-	vervet_amg_gene_stable_id
-	last_ancestor_jt
-	mouse
-	lacZ_status
-	analysis_table
-	IMPC_procedure
-	IMPC_parameter_description
-5. Creation of layer 3 tables
-	human
-	vervet_amg
-	species_homology
-	lacZ	
-	parameter_group
-6. Creation of layer 4 tables
-	parameter_group_member
-
-
-NOTE: 	everything has been created in this order and layers to ensure
-		that all parent tables are created prior to child tables as otherwise
-		foreign keys would generate errors as the table they point to must already exist
-*/
+/* Contents of this script:
+ * 1. Creation of database
+ * 2. Creation of layer 0 parent tables
+ *  	mouse_gene_jt
+ * 3. Creation of layer 1 tables
+ * 		DO_association_jt
+ * 		collaborator_query_gene
+ * 		last_common_ancestor
+ * 		homology_type
+ * 		MGI_mouse_jt
+ * 		mouse_gene_stable_id
+ * 		parameterID_jt
+ * 		mouse_life_stage
+ * 		allele_symbol
+ * 		strain_name
+ * 		impcParameter_jt
+ * 4. Creation of layer 2 tables
+ * 		human_gene_stable_ID
+ * 		mouse_genotype_ID_x_DO
+ * 		HGNC_ID_human
+ * 		human_gene_name
+ * 		human_gene_symbol
+ * 		vervet_amg_gene_name
+ * 		vervet_amg_gene_stable_id
+ * 		last_ancestor_jt
+ * 		mouse
+ * 		lacZ_status
+ * 		analysis_table
+ * 		IMPC_procedure
+ * 		IMPC_parameter_description
+ * 5. Creation of layer 3 tables
+ * 		human
+ * 		vervet_amg
+ * 		species_homology
+ * 		lacZ	
+ * 		parameter_group
+ * 6. Creation of layer 4 tables
+ * 		parameter_group_member
+ * 
+ * 
+ * NOTE: 	everything has been created in this order and layers to ensure
+ * 			that all parent tables are created prior to child tables as otherwise
+ * 			foreign keys would generate errors as the table they point to must already exist
+ */
 
 -- 
 -- 1. Creation of database
