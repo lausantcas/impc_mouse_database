@@ -3,8 +3,8 @@ library(shiny)
 library(ggplot2)
 library(tidyr)
 
-setwd("/Users/gabby/Desktop/data cleaning /group project/Group11")
-data <- read.csv("analysis_table_R(in).csv")
+
+data <- read.csv("metadata/analysis_table_clean.csv")
 
 #Data preparation
 plot_data <- data
