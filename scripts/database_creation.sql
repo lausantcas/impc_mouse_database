@@ -43,30 +43,31 @@
  * 			foreign keys would generate errors as the table they point to must already exist
  */
 
--- 
--- 1. Creation of database
--- 
+#
+#1. Creation of database
+#
+drop database if exists database11; #
 create database if not exists database11;
-use database11; -- uses the database for the creation of the tables
+use database11; #uses the database for the creation of the tables
 
 
--- 
--- 2. Layer 0 table
--- 
+#
+#2. Layer 0 table
+#
 
--- 	mouse_gene_jt
+#	mouse_gene_jt
 create table if not exists mouse_gene_jt (
 	mouse_gene_pk INTEGER not null auto_increment unique,
-	mouse_gene_name_symbol VARCHAR(16) not null unique, -- max value from bespokeTask_hml for a mouse gene
+	mouse_gene_name_symbol VARCHAR(16) not null unique, #max value from bespokeTask_hml for a mouse gene
 	primary KEY(mouse_gene_pk)
 );
 
 
--- 
--- 3. Layer 1 tables
--- 
+#
+#3. Layer 1 tables
+#
 
---	DO_association_jt
+#DO_association_jt
 create table if not exists DO_association_jt (
 	DO_association_pk INTEGER not null auto_increment unique,
 	DO_term_name_associated_with_human_gene VARCHAR(255) not null,
@@ -74,7 +75,7 @@ create table if not exists DO_association_jt (
 	primary key(DO_association_pk)
 );
 
---	collaborator_query_gene
+#collaborator_query_gene
 create table if not exists collaborator_query_gene (
 	query_gene_pk INTEGER not null auto_increment unique,
 	collab_query_gene VARCHAR(16) not null unique,
@@ -83,65 +84,65 @@ create table if not exists collaborator_query_gene (
 	foreign key(mouse_gene_pk) references mouse_gene_jt(mouse_gene_pk)
 );
 
---	last_common_ancestor
+#last_common_ancestor
 create table if not exists last_common_ancestor (
 	last_common_ancestor_pk INTEGER not null auto_increment unique,
 	last_common_ancestor VARCHAR(50) unique,
 	primary key(last_common_ancestor_pk)
 );
 
---	homology_type
+#homology_type
 create table if not exists homology_type (
 	homology_type_pk INTEGER not null auto_increment unique,
 	homology_type VARCHAR(50) unique,
 	primary key(homology_type_pk)
 );
 
---	MGI_mouse_jt
+#MGI_mouse_jt
 create table if not exists MGI_mouse_jt (
 	mgi_mouse_pk INTEGER not null auto_increment unique,
-	mgi_mouse VARCHAR(11) unique not null, -- max value taken from SOP
+	mgi_mouse VARCHAR(11) unique not null, #max value taken from SOP
 	mouse_gene_pk INTEGER not null,
 	primary key(mgi_mouse_pk),
 	foreign key(mouse_gene_pk) references mouse_gene_jt(mouse_gene_pk)
 );
 
---	mouse_gene_stable_id
+#mouse_gene_stable_id
 create table if not exists mouse_gene_stable_id (
 	mouse_gene_stable_pk INTEGER not null auto_increment unique,
-	gene_stable_id VARCHAR(18) not null unique, -- standard max value for non-human gene stable IDs
+	gene_stable_id VARCHAR(18) not null unique, #standard max value for non-human gene stable IDs
 	primary key(mouse_gene_stable_pk)
 );
 
---	parameterID_jt
+#parameterID_jt
 create table if not exists parameterID_jt (
 	parameter_ID_pk INTEGER not null auto_increment unique,
-	parameterID VARCHAR(20) not null unique, -- max value taken from SOP
+	parameterID VARCHAR(20) not null unique, #max value taken from SOP
 	primary key(parameter_ID_pk)
 );
 
---	mouse_life_stage
+#mouse_life_stage
 create table if not exists mouse_life_stage (
 	mouse_life_stage_pk INTEGER not null auto_increment unique,
-	mouse_life_stage VARCHAR(17) not null unique, -- max value taken from SOP
+	mouse_life_stage VARCHAR(17) not null unique, #max value taken from SOP
 	primary key(mouse_life_stage_pk)
 );
 
---	allele_symbol
+#allele_symbol
 create table if not exists allele_symbol (
 	allele_symbol_pk INTEGER not null auto_increment unique,
-	allele_symbol VARCHAR(35) not null unique, -- max value taken from SOP
+	allele_symbol VARCHAR(35) not null unique, #max value taken from SOP
 	primary key(allele_symbol_pk)
 );
 
---	strain_name
+#strain_name
 create table if not exists strain_name (
 	strain_name_pk INTEGER not null auto_increment unique,
-	strain_name VARCHAR(30) not null unique, -- max value from overall dataset provided, not SOP as other txt files had larger valid values present
+	strain_name VARCHAR(30) not null unique, #max value from overall dataset provided, not SOP as other txt files had larger valid values present
 	primary key(strain_name_pk)
 );
 
---	impcParameter_jt
+#impcParameter_jt
 create table if not exists impcParameter_jt (
 	impcParameter_pk INTEGER not null auto_increment unique,
 	impcParameterOrigId INTEGER not null unique, 
@@ -149,63 +150,63 @@ create table if not exists impcParameter_jt (
 );
 
 
--- 
--- 4. Creation of layer 2 tables
--- 
+#
+#4. Creation of layer 2 tables
+#
 
---	human_gene_stable_ID
+#human_gene_stable_ID
 create table if not exists human_gene_stable_ID (
 	human_gene_stable_ID_pk INTEGER not null auto_increment unique,
-	human_gene_stable_ID VARCHAR(15) not null unique, -- standard max value for human gene stable IDs
+	human_gene_stable_ID VARCHAR(15) not null unique, #standard max value for human gene stable IDs
 	primary key(human_gene_stable_ID_pk)
 );
 
---	mouse_genotype_ID_x_DO
+#mouse_genotype_ID_x_DO
 create table if not exists mouse_genotype_ID_x_DO (
 	ID_x_DO_pk INTEGER not null auto_increment unique,
 	DO_association_pk INTEGER not null,
-	mgi_mouse_pk INTEGER, -- nullable due to presence of NA values in dataset
+	mgi_mouse_pk INTEGER, #nullable due to presence of NA values in dataset
 	primary key(ID_x_DO_pk),
 	foreign key(DO_association_pk) references DO_association_jt(DO_association_pk),
 	foreign key(mgi_mouse_pk) references mgi_mouse_jt(mgi_mouse_pk)
 );
 
---	HGNC_ID_human
+#HGNC_ID_human
 create table if not exists HGNC_ID_human (
 	HGNC_ID_human_pk INTEGER not null auto_increment unique,
 	HGNC_ID_human VARCHAR(20) not null unique,
 	primary key(HGNC_ID_human_pk)
 );
 
---	human_gene_name
+#human_gene_name
 create table if not exists human_gene_name (
 	human_gene_name_pk INTEGER not null auto_increment unique,
 	human_gene_name VARCHAR(255) not null unique,
 	primary key (human_gene_name_pk)
 );
 
---	human_gene_symbol
+#human_gene_symbol
 create table if not exists human_gene_symbol (
 	human_gene_symbol_pk INTEGER not null auto_increment unique,
-	human_gene_symbol VARCHAR(13) not null unique, -- max value taken from SOP
+	human_gene_symbol VARCHAR(13) not null unique, #max value taken from SOP
 	primary key(human_gene_symbol_pk)
 );
 
---	vervet_amg_gene_name
+#vervet_amg_gene_name
 create table if not exists vervet_amg_gene_name (
 	vervet_amg_gene_name_pk INTEGER not null auto_increment unique,
 	vervet_amg_gene_name VARCHAR(255) not null unique,
 	primary key(vervet_amg_gene_name_pk)
 );
 
---	vervet_amg_gene_stable_id
+#vervet_amg_gene_stable_id
 create table if not exists vervet_amg_gene_stable_id (
 	vervet_amg_gene_stable_id_pk INTEGER not null auto_increment unique,
-	vervet_amg_gene_stable_id VARCHAR(18) not null unique, -- standard max value for non-human gene stable IDs
+	vervet_amg_gene_stable_id VARCHAR(18) not null unique, #standard max value for non-human gene stable IDs
 	primary key(vervet_amg_gene_stable_id_pk)
 );
 
---	last_ancestor_jt
+#last_ancestor_jt
 create table if not exists last_ancestor_jt (
 	last_ancestor_jt_pk INTEGER not null auto_increment unique,
 	last_common_ancestor_with_human INTEGER,
@@ -219,10 +220,10 @@ create table if not exists last_ancestor_jt (
 	foreign key(vervet_amg_homology_type) references homology_type(homology_type_pk)
 );
 
---	mouse
+#mouse
 create table if not exists mouse (
 	mouse_pk INTEGER not null auto_increment unique,
-	mouse_gene_pk INTEGER, -- not every gene has an MGI and vice versa so has to be nullable
+	mouse_gene_pk INTEGER, #not every gene has an MGI and vice versa so has to be nullable
 	mgi_mouse_pk INTEGER,
 	mouse_gene_stable_pk INTEGER,
 	primary key(mouse_pk),
@@ -231,23 +232,23 @@ create table if not exists mouse (
 	foreign key(mouse_gene_stable_pk) references mouse_gene_stable_id(mouse_gene_stable_pk)
 );
 
---	lacZ_status
+#lacZ_status
 create table if not exists lacZ_status (
 	lacZ_status_pk INTEGER not null auto_increment unique,
-	lacZ_status VARCHAR(20) not null unique, -- max value from data and SOP
+	lacZ_status VARCHAR(20) not null unique, #max value from data and SOP
 	primary key (lacZ_status_pk)
 );
 
---	analysis_table
+#analysis_table
 create table if not exists analysis_table (
-	analysisID VARCHAR(15) not null unique, -- max value taken from SOP
+	analysisID VARCHAR(15) not null unique, #max value taken from SOP
 	parameter_ID_pk INTEGER,
 	mouse_gene_symbol_pk INTEGER not null,
 	gene_accession_ID_MGI_pk INTEGER not null,
 	allele_symbol_pk INTEGER,
 	strain_name_pk INTEGER,
-	p_value FLOAT, -- nullable due to NAs in the dataset
-	parameter_name VARCHAR(200), -- max value taken from SOP
+	p_value FLOAT, #nullable due to NAs in the dataset
+	parameter_name VARCHAR(200), #max value taken from SOP
 	mouse_life_stage_pk INTEGER,
 	primary key(analysisID),
 	foreign key(parameter_ID_pk) references parameterID_jt(parameter_ID_pk),
@@ -256,10 +257,10 @@ create table if not exists analysis_table (
 	foreign key(allele_symbol_pk) references allele_symbol(allele_symbol_pk),
 	foreign key(strain_name_pk) references strain_name(strain_name_pk),
 	foreign key(mouse_life_stage_pk) references mouse_life_stage(mouse_life_stage_pk),
-	constraint check_Pvalue check (p_value >= 0 and p_value <= 1) -- limits p_value to betwen 0 and 1 (inclusive)
+	constraint check_Pvalue check (p_value >= 0 and p_value <= 1) #limits p_value to betwen 0 and 1 (inclusive)
 );
 
---	IMPC_procedure
+#IMPC_procedure
 create table if not exists IMPC_procedure (
 	IMPC_procedure_pk INTEGER not null auto_increment unique,
 	name VARCHAR(255) not null,
@@ -270,7 +271,7 @@ create table if not exists IMPC_procedure (
 	foreign key(impcParameterOrigId) references impcParameter_jt(impcParameter_pk)
 );
 
---	IMPC_parameter_description
+#IMPC_parameter_description
 create table if not exists IMPC_parameter_description (
 	IMPC_par_desc_pk INTEGER not null auto_increment unique,
 	parameter_ID_pk INTEGER not null,
@@ -283,11 +284,11 @@ create table if not exists IMPC_parameter_description (
 );
 
 
--- 
--- 5. Creation of layer 3 tables
--- 
+#
+#5. Creation of layer 3 tables
+#
 
---	human
+#human
 create table if not exists human (
 	human_pk INTEGER not null auto_increment unique,
 	mouse_pk INTEGER not null,
@@ -308,7 +309,7 @@ create table if not exists human (
 	foreign key(DO_association_pk) references DO_association_jt(DO_association_pk)
 );
 
---	vervet_amg
+#vervet_amg
 create table if not exists vervet_amg (
 	vervet_amg_pk INTEGER not null auto_increment unique,
 	mouse_pk INTEGER not null,
@@ -323,16 +324,16 @@ create table if not exists vervet_amg (
 	foreign key(vervet_amg_gene_name) references vervet_amg_gene_name(vervet_amg_gene_name_pk)
 );
 
---	species_homology
--- 	-> this table allows for space for collaborator to add the bespoke task homology data for other species 
+#species_homology
+#	-> this table allows for space for collaborator to add the bespoke task homology data for other species 
 create table if not exists species_homology (
 	species_homology_pk INTEGER not null auto_increment unique,
 	mouse_pk INTEGER not null,
 	last_common_ancestor_pk INTEGER,
 	homology_type_pk INTEGER not null,
 	species_name VARCHAR(100) not null unique,
-	species_gene_stable_ID VARCHAR(18) not null unique, -- max is 18 as is standard for non-human gene stable IDs
-	species_gene_name VARCHAR(255), -- nullable for collaborator to fill in
+	species_gene_stable_ID VARCHAR(18) not null unique, #max is 18 as is standard for non-human gene stable IDs
+	species_gene_name VARCHAR(255), #nullable for collaborator to fill in
 	percent_target_gene_identical_query FLOAT,
 	primary key(species_homology_pk),
 	foreign key(mouse_pk) references mouse(mouse_pk),
@@ -340,21 +341,21 @@ create table if not exists species_homology (
 	foreign key(homology_type_pk) references homology_type(homology_type_pk)
 );
 
--- lacZ
+#lacZ
 create table if not exists lacZ (
-	lacZ_pk INTEGER not null auto_increment unique, -- chose to not use analysis ID as primary key here for a more robust database and for scalability
-	analysisID VARCHAR(15) not null unique, -- max value taken from SOP -> this also maps 1-to-1 to analysis_table
-	lacz_blood INTEGER, -- nullable due to NAs in the dataset
-	lacz_brain INTEGER, -- nullable due to NAs in the dataset
-	lacz_colon INTEGER, -- nullable due to NAs in the dataset
-	lacz_eye INTEGER, -- nullable due to NAs in the dataset
-	lacz_heart INTEGER, -- nullable due to NAs in the dataset
-	lacz_kidney INTEGER, -- nullable due to NAs in the dataset
-	lacz_liver INTEGER, -- nullable due to NAs in the dataset
-	lacz_lung INTEGER, -- nullable due to NAs in the dataset
-	lacz_skeletal_muscle INTEGER, -- nullable due to NAs in the dataset
-	lacz_skin INTEGER, -- nullable due to NAs in the dataset
-	lacz_vascular_system INTEGER, -- nullable due to NAs in the dataset
+	lacZ_pk INTEGER not null auto_increment unique, #chose to not use analysis ID as primary key here for a more robust database and for scalability
+	analysisID VARCHAR(15) not null unique, #max value taken from SOP -> this also maps 1-to-1 to analysis_table
+	lacz_blood INTEGER, #nullable due to NAs in the dataset
+	lacz_brain INTEGER, #nullable due to NAs in the dataset
+	lacz_colon INTEGER, #nullable due to NAs in the dataset
+	lacz_eye INTEGER, #nullable due to NAs in the dataset
+	lacz_heart INTEGER, #nullable due to NAs in the dataset
+	lacz_kidney INTEGER, #nullable due to NAs in the dataset
+	lacz_liver INTEGER, #nullable due to NAs in the dataset
+	lacz_lung INTEGER, #nullable due to NAs in the dataset
+	lacz_skeletal_muscle INTEGER, #nullable due to NAs in the dataset
+	lacz_skin INTEGER, #nullable due to NAs in the dataset
+	lacz_vascular_system INTEGER, #nullable due to NAs in the dataset
 	primary key(lacZ_pk),
 	foreign key(analysisID) references analysis_table(analysisID),
 	foreign key(lacz_blood) references lacZ_status(lacZ_status_pk),
@@ -370,28 +371,28 @@ create table if not exists lacZ (
 	foreign key(lacz_vascular_system) references lacZ_status(lacZ_status_pk)
 );
 
---	parameter_group
--- 	-> one row per group; which parameters belong to it is held in parameter_group_member
+#parameter_group
+#	-> one row per group; which parameters belong to it is held in parameter_group_member
 create table if not exists parameter_group (
 	parameter_group_pk INTEGER not null auto_increment unique,
 	group_name VARCHAR(100) not null unique,
-	group_description VARCHAR(255), -- how the group was defined (naming and/or test similarity)
+	group_description VARCHAR(255), #how the group was defined (naming and/or test similarity)
 	primary key(parameter_group_pk)
 );
 
 
--- 
--- 6. Creation of layer 4 tables
--- 
+#
+#6. Creation of layer 4 tables
+#
 
--- parameter_group_member
--- 	-> many-to-many: a group has many parameters, and a parameter can sit in more than one group (e.g. "Heart weight" is in Weight and Heart)
+#parameter_group_member
+#	-> many-to-many: a group has many parameters, and a parameter can sit in more than one group (e.g. "Heart weight" is in Weight and Heart)
 create table if not exists parameter_group_member (
 	group_member_pk INTEGER not null auto_increment unique,
 	parameter_group_pk INTEGER not null,
 	parameter_ID_pk INTEGER not null,
 	primary key(group_member_pk),
-	unique(parameter_group_pk, parameter_ID_pk), -- stops the same parameter being added to the same group twice
+	unique(parameter_group_pk, parameter_ID_pk), #stops the same parameter being added to the same group twice
 	foreign key(parameter_group_pk) references parameter_group(parameter_group_pk),
 	foreign key(parameter_ID_pk) references parameterID_jt(parameter_ID_pk)
 );

@@ -14,8 +14,9 @@
 
 use database11;
 
--- Query command for phenotyping results (parameters, groupingd, p-values & procedures)
-select distinct
+#Query command for phenotyping results (parameters, groupingd, p-values & procedures)
+#query operates at the assay level to show one row per phenotyping measurement
+select distinct #returns unique rows from the selected columns from their respective tables
     mg.mouse_gene_name_symbol as gene_symbol,
     mgi.mgi_mouse as mgi_id,
     al.allele_symbol,
@@ -27,10 +28,10 @@ select distinct
     pg.group_name as parameter_group,
     proc.name as procedure_name,
     a.p_value
-from analysis_table a
-join mouse_gene_jt mg on a.mouse_gene_symbol_pk = mg.mouse_gene_pk
-left join MGI_mouse_jt mgi on a.gene_accession_ID_MGI_pk = mgi.mgi_mouse_pk
-left join allele_symbol al on a.allele_symbol_pk = al.allele_symbol_pk
+from analysis_table a #where the query starts from as it is intended to start from p-values
+join mouse_gene_jt mg on a.mouse_gene_symbol_pk = mg.mouse_gene_pk #translates back the foreign keys for mouse genes in analysis_table to genes
+left join MGI_mouse_jt mgi on a.gene_accession_ID_MGI_pk = mgi.mgi_mouse_pk #left join to keep phenotyping test even if this JOIN returns as NULL
+left join allele_symbol al on a.allele_symbol_pk = al.allele_symbol_pk #
 left join strain_name st on a.strain_name_pk = st.strain_name_pk
 left join mouse_life_stage ls on a.mouse_life_stage_pk = ls.mouse_life_stage_pk
 left join parameterID_jt p on a.parameter_ID_pk = p.parameter_ID_pk
@@ -42,7 +43,8 @@ where mg.mouse_gene_name_symbol in ('Cog2', 'Myof', 'Lpcat2b', 'Ifng', 'Tspyl2')
 order by mg.mouse_gene_name_symbol, a.p_value asc;
 
 
--- Query command for disease links and homology task:
+#Query command for disease links and homology task:
+#query operates are the gene level to show one row per disease or cross-species ortholog link
 select distinct
     mg.mouse_gene_name_symbol as mouse_gene,
     mgi.mgi_mouse as mgi_id,
