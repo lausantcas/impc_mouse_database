@@ -31,16 +31,16 @@ select distinct #returns unique rows from the selected columns from their respec
 from analysis_table a #where the query starts from as it is intended to start from p-values
 join mouse_gene_jt mg on a.mouse_gene_symbol_pk = mg.mouse_gene_pk #translates back the foreign keys for mouse genes in analysis_table to genes
 left join MGI_mouse_jt mgi on a.gene_accession_ID_MGI_pk = mgi.mgi_mouse_pk #left join to keep phenotyping test even if this JOIN returns as NULL
-left join allele_symbol al on a.allele_symbol_pk = al.allele_symbol_pk #
+left join allele_symbol al on a.allele_symbol_pk = al.allele_symbol_pk #left join swaps back the foreign keys held to actual values from their respective table
 left join strain_name st on a.strain_name_pk = st.strain_name_pk
 left join mouse_life_stage ls on a.mouse_life_stage_pk = ls.mouse_life_stage_pk
 left join parameterID_jt p on a.parameter_ID_pk = p.parameter_ID_pk
-left join parameter_group_member pgm on p.parameter_ID_pk = pgm.parameter_ID_pk
+left join parameter_group_member pgm on p.parameter_ID_pk = pgm.parameter_ID_pk #bridges back to many-to-many to retrieve back the group names per parameter without losing parameters not assigned to a group
 left join parameter_group pg on pgm.parameter_group_pk = pg.parameter_group_pk
 left join IMPC_parameter_description pd on p.parameter_ID_pk = pd.parameter_ID_pk
-left join IMPC_procedure proc on pd.impcParameterOrigId = proc.impcParameterOrigId
-where mg.mouse_gene_name_symbol in ('Cog2', 'Myof', 'Lpcat2b', 'Ifng', 'Tspyl2')
-order by mg.mouse_gene_name_symbol, a.p_value asc;
+left join IMPC_procedure proc on pd.impcParameterOrigId = proc.impcParameterOrigId #links each parameter_ID_pk to parameter description and then joins to impcParameterOrigId to retrieve procedure
+where mg.mouse_gene_name_symbol in ('Cog2', 'Myof', 'Lpcat2b', 'Ifng', 'Tspyl2') #selects and constrains to the genes of interset to query -> change these to the name of other genes to alter query command in the future 
+order by mg.mouse_gene_name_symbol, a.p_value asc; #outputs in the order of the p_value ascending so the most stat significant phenotypes are first 
 
 
 #Query command for disease links and homology task:
@@ -62,7 +62,7 @@ select distinct
     sh.species_name as extra_species,
     sh.species_gene_stable_ID as extra_species_gene_id,
     sh.percent_target_gene_identical_query as extra_species_pct_identity
-from mouse m
+from mouse m #starts from mouse instead here to query from gene level rather than assay level
 join mouse_gene_jt mg on m.mouse_gene_pk = mg.mouse_gene_pk
 left join MGI_mouse_jt mgi on m.mgi_mouse_pk = mgi.mgi_mouse_pk
 left join mouse_gene_stable_id mgs on m.mouse_gene_stable_pk = mgs.mouse_gene_stable_pk
@@ -79,7 +79,7 @@ left join vervet_amg_gene_stable_id vgs on v.vervet_amg_gene_stable_id_pk = vgs.
 left join last_ancestor_jt la_v on v.last_common_ancestor_pk = la_v.last_ancestor_jt_pk
 left join homology_type ht_v on la_v.vervet_amg_homology_type = ht_v.homology_type_pk
 left join species_homology sh on m.mouse_pk = sh.mouse_pk
-where mg.mouse_gene_name_symbol in ('Cog2', 'Myof', 'Lpcat2b', 'Ifng', 'Tspyl2')
-order by mg.mouse_gene_name_symbol;
+where mg.mouse_gene_name_symbol in ('Cog2', 'Myof', 'Lpcat2b', 'Ifng', 'Tspyl2') #selects and constrains to the genes of interset to query -> change these to the name of other genes to alter query command in the future 
+order by mg.mouse_gene_name_symbol; #will show query of the five target genes in alphabetical order 
 
 
