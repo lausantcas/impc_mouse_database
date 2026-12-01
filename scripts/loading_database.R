@@ -3,7 +3,7 @@ library(RMariaDB)
 library(dplyr)
 library(readr)
 
-setwd("~/Documents/UNI/KCL/DATA CLEANING & MANAGEMENT/COURSEWORK/R_CODE/")
+setwd("~/Documents/UNI/KCL/DATA CLEANING & MANAGEMENT/COURSEWORK/R_CODE/") #change to own working directory
 
 
 
@@ -48,7 +48,7 @@ read_clean <- function(file) {
 
 #pass this function to all files to import with clean NAs
 #TXT files
-disease_info <- read_clean("./CLEANED/disease_info_clean.csv")
+disease_info <- read_clean("./CLEANED/disease_info_clean.csv") #change the file locations as applies after setwd
 bespokeTask_hml <- read_clean("./CLEANED/bespokeTask_clean.csv")
 impc_parameter <- read_clean("./CLEANED/impc_parameter_description_clean.csv")
 impc_procedure <- read_clean("./CLEANED/impc_procedure_clean.csv")
