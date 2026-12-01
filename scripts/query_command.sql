@@ -40,7 +40,7 @@ left join parameter_group pg on pgm.parameter_group_pk = pg.parameter_group_pk
 left join IMPC_parameter_description pd on p.parameter_ID_pk = pd.parameter_ID_pk
 left join IMPC_procedure proc on pd.impcParameterOrigId = proc.impcParameterOrigId #links each parameter_ID_pk to parameter description and then joins to impcParameterOrigId to retrieve procedure
 where mg.mouse_gene_name_symbol in ('Cog2', 'Myof', 'Lpcat2b', 'Ifng', 'Tspyl2') #selects and constrains to the genes of interset to query -> change these to the name of other genes to alter query command in the future 
-order by mg.mouse_gene_name_symbol, a.p_value asc; #outputs in the order of the p_value ascending so the most stat significant phenotypes are first 
+order by mg.mouse_gene_name_symbol, a.p_value asc; #outputs in alphabetical order of genes then within that, the order of the p_value ascending so the most stat significant phenotypes are first
 
 
 #Query command for disease links and homology task:
