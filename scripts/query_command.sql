@@ -15,7 +15,7 @@
 use database11;
 
 #Query command for phenotyping results (parameters, groupingd, p-values & procedures)
-#query operates at the assay level to show one row per phenotyping measurement
+# -> query operates at the assay level to show one row per phenotyping measurement
 select distinct #returns unique rows from the selected columns from their respective tables
     mg.mouse_gene_name_symbol as gene_symbol,
     mgi.mgi_mouse as mgi_id,
@@ -44,7 +44,7 @@ order by mg.mouse_gene_name_symbol, a.p_value asc;
 
 
 #Query command for disease links and homology task:
-#query operates are the gene level to show one row per disease or cross-species ortholog link
+# -> query operates are the gene level to show one row per disease or cross-species ortholog link
 select distinct
     mg.mouse_gene_name_symbol as mouse_gene,
     mgi.mgi_mouse as mgi_id,
