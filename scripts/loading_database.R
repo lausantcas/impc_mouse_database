@@ -291,6 +291,7 @@ append_rows("IMPC_parameter_description", data.frame(
   #join relations by gene symbol as human gene can have several DO terms
   #one row per mouse gene x human gene x DO term
 human_rows <- bespokeTask_hml[!is.na(bespokeTask_hml$`Human gene stable ID`), ] #keeps only rows with human homolog, excluding NAs
+human_rows <- human_rows[!duplicated(human_rows[, c("Gene stable ID", "Human gene stable ID")]), ] #remove duplicates to have unique values
 DO_by_gene <- unique(disease_info[, c("Human Gene Symbol", "DO term ID associated with human gene")]) #remove duplicate pairs
 human_rows <- merge(human_rows, DO_by_gene, 
                     by.x = "Human gene name", #human gene symbol in bespokeTask
@@ -313,7 +314,8 @@ append_rows("human", data.frame(
 
 
 #vervet_amg
-vervet_rows <- bespokeTask_hml[!is.na(bespokeTask_hml$`Vervet-AGM gene stable ID`), ] #store only unique vervet gene stable ids
+vervet_rows <- bespokeTask_hml[!is.na(bespokeTask_hml$`Vervet-AGM gene stable ID`), ] #store only unique vervet gene stable ids to filter out missing values
+vervet_rows <- vervet_rows[!duplicated(vervet_rows[, c("Gene stable ID", "Vervet-AGM gene stable ID")]), ] #removes duplicates
 append_rows("vervet_amg", data.frame(
   mouse_pk = vervet_rows$mouse_pk,
   last_common_ancestor_pk = vervet_rows$ancestry_pk,
@@ -324,12 +326,7 @@ append_rows("vervet_amg", data.frame(
 
 
 #species_homology
-  #just the mouse and ancestry paired foreign keys to populate, other columns left NULL for collaborator to fill in with other species homologies
-species_pairs <- unique(bespokeTask_hml[, c("mouse_pk", "ancestry_pk")])
-append_rows("species_homology", data.frame(
-  mouse_pk = species_pairs$mouse_pk,
-  last_common_ancestor_pk = species_pairs$ancestry_pk
-))
+  #nothing to populate as this infrastructure is purposefully left blank for collaborator to fill in with more data in this format for other species in the future to map homologies
 
 #lacZ	
 lacz_in <- data.frame(

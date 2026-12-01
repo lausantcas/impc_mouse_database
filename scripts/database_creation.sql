@@ -330,12 +330,15 @@ create table if not exists species_homology (
 	species_homology_pk INTEGER not null auto_increment unique,
 	mouse_pk INTEGER not null,
 	last_common_ancestor_pk INTEGER,
-	species_name VARCHAR(100), -- nullable for collaborator to fill in
-	species_gene_stable_ID VARCHAR(18), -- nullable for collaborator to fill in
+	homology_type_pk INTEGER not null,
+	species_name VARCHAR(100) not null unique,
+	species_gene_stable_ID VARCHAR(18) not null unique, -- max is 18 as is standard for non-human gene stable IDs
 	species_gene_name VARCHAR(255), -- nullable for collaborator to fill in
+	percent_target_gene_identical_query FLOAT,
 	primary key(species_homology_pk),
 	foreign key(mouse_pk) references mouse(mouse_pk),
-	foreign key(last_common_ancestor_pk) references last_ancestor_jt(last_ancestor_jt_pk)
+	foreign key(last_common_ancestor_pk) references last_ancestor_jt(last_ancestor_jt_pk),
+	foreign key(homology_type_pk) references homology_type(homology_type_pk)
 );
 
 -- lacZ
