@@ -22,9 +22,20 @@ The cleaning scripts have the file locations also on the file import code lines,
 
 The R Shiny dashboard has the working directory set so that it is relative to the file location within this repository for the data.
 
-## Restoring the database from the dump.sql file
+## Database setup and restore
 
----
+**Prerequisites:** Make sure MySQL server is installed or running on your machine.
+
+1. Download the dump file from the `scripts` folder or clone this repository.
+2. Open your terminal or command prompt in the folder containing the `.sql` file and run (the script automatically creates and selects `database11`):
+  ```bash
+  mysql -u <username> -p < database11_dump.sql
+  ```
+3. Log into MySQL (`mysql -u <username> -p`) and confirm all tables loaded properly:
+  ```sql
+  USE database11;
+  SHOW TABLES;
+  ```
 
 ## Version Control
 
