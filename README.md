@@ -25,7 +25,7 @@ Software versions used:
 - DBeaver: Version 26.2.3.202610181708
 - MySQL: mysql  Ver 9.7.2 for Win64 on x86_64 (MySQL Community Server - GPL)
 
-R Packages and versions:
+R Packages and versions used:
 - AnnotationDbi: 1.74.0
 - Bioconductor: 3.23 (BiocManager 1.30.27)
 - data.table: 1.18.6.1
