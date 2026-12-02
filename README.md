@@ -21,6 +21,7 @@ impc_mouse_database/
 ├── renv/                 -> Contains the R environment for reproducibility and README.md on how to use.
 │   ├── .gitignore
 │   ├── activate.R
+│   ├── README.md
 │   └── settings.json
 ├── scripts/              -> Contains all scripts for complete pipeline as well as SQL dump file.
 │   ├── cleaning_txt.R
