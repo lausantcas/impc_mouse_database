@@ -18,6 +18,10 @@ impc_mouse_database/
 │   ├── group11_query_genes.csv
 │   ├── impc_parameter_description_clean.csv
 │   └── impc_procedure_clean.csv
+├── renv/                 -> Contains the R environment for reproducibility and README.md on how to use.
+│   ├── .gitignore
+│   ├── activate.R
+│   └── settings.json
 ├── scripts/              -> Contains all scripts for complete pipeline as well as SQL dump file.
 │   ├── cleaning_txt.R
 │   ├── database11_dump.sql
@@ -26,7 +30,9 @@ impc_mouse_database/
 │   ├── loading_database.R
 │   ├── query_command.sql
 │   └── shiny.R
-└── README.md
+├── .Rprofile
+├── README.md
+└── renv.lock
 ```
 
 ## Running the Scripts
