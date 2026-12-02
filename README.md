@@ -1,5 +1,7 @@
 # IMPC Mouse Phenotype and Genotype Database & Dashboard
 
+Data cleaning, normalised MySQL database and interactive R Shiny dashboard for International Mouse Phenotyping Consortium (IMPC) gene-knockout data, linking phenotype statistics to procedures, parameter groupings, Disease Ontology annotations and cross-species gene homology. Built a data management pipeline for a research collaborator studying how knocking out mouse genes affects phenotype and relates to human disease.
+
 Contents of this repository:
 
 1. `figures/`
@@ -43,11 +45,11 @@ Live dashboard: https://gabbypras.shinyapps.io/shinyapp_deploy/
 
 Alternatively, to run the dashboard locally:
 
-1. Clone or download this repository
-2. Open the `scripts` folder and find the Shiny `app R` script
-3. Make sure the required R packages listed under Version Control are installed
-4. Ensure `analysis_table_clean.csv` is accessible
-5. Open the script in RStudio and click Run App 
+1. Clone or download this repository.
+2. Open the `scripts` folder and find the Shiny `app R` script.
+3. Make sure the required R packages listed under Version Control are installed.
+4. Ensure `analysis_table_clean.csv` is accessible.
+5. Open the script in RStudio and click Run App. 
 
 
 
