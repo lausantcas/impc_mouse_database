@@ -22,7 +22,7 @@ impc_mouse_database/
 │   ├── cleaning_txt.R
 │   ├── database11_dump.sql
 │   ├── database_creation.sql
-│   ├── datacleaningv2.R
+│   ├── datacleaningv2_csvs.R
 │   ├── loading_database.R
 │   ├── query_command.sql
 │   └── shiny.R
