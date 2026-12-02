@@ -20,7 +20,7 @@ Please note that at the beginning of the scripts, the working directory is set s
 
 The cleaning scripts have the file locations also on the file import code lines, the cleaned files can already be found in the `metadata` folder, but please also change the directory location if running these scripts.
 
-The R Shiny dashboard imports the data file for visualisation relative to the file paths within this repository.
+The R Shiny dashboard imports the data file for visualisation relative to the file paths within this repository. 
 
 ## Database Setup and Restore
 
@@ -36,6 +36,20 @@ The R Shiny dashboard imports the data file for visualisation relative to the fi
   USE database11;
   SHOW TABLES;
   ```
+
+## Running the R Shiny Dashboard
+
+Live dashboard: https://gabbypras.shinyapps.io/shinyapp_deploy/
+
+Alternatively, to run the dashboard locally:
+
+1. Clone or download this repository
+2. Open the `scripts` folder and find the Shiny `app R` script
+3. Make sure the required R packages listed under Version Control are installed
+4. Ensure `analysis_table_clean.csv` is accessible
+5. Open the script in RStudio and click Run App 
+
+
 
 ## Version Control
 
