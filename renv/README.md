@@ -11,6 +11,7 @@ This repository uses [`renv`](https://rstudio.github.io/renv/) to lock exact CRA
    renv::restore()
    ```
    *(Type `y` when prompted to confirm package installation.)*
+   
 4. Verify the environment is synchronized with the lockfile:
    ```r
    renv::status()
