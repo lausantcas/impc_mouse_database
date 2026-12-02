@@ -75,6 +75,12 @@ Alternatively, to run the dashboard locally:
 
 In order to follow FAIR principles for reproducibility, a `renv` was created and instructions on how to restore and use the environment with this project can be found within the `renv/` directory.
 
+Otherwise please run the following command in R to install all required CRAN and Bioconductor packages (tested with **Bioconductor 3.23** / **BiocManager 1.30.27**):
+
+```r
+if (!requireNamespace("BiocManager", quietly = TRUE)) install.packages("BiocManager"); BiocManager::install(c("AnnotationDbi", "data.table", "DBI", "dplyr", "ggplot2", "IMPCdata", "org.Mm.eg.db", "purrr", "readr", "RMariaDB", "shiny", "stringr", "tibble", "tidyr", "tidyverse"))
+```
+
 Software versions used:
 
 - R: R version 4.6.1 (2026-06-24 ucrt) -- "Happy Hop"
@@ -99,12 +105,6 @@ R Packages and versions used:
 - tibble: 3.3.1
 - tidyr: 1.3.2
 - tidyverse: 2.0.0
-
-Run the following command in R to install all required CRAN and Bioconductor packages (tested with **Bioconductor 3.23** / **BiocManager 1.30.27**):
-
-```r
-if (!requireNamespace("BiocManager", quietly = TRUE)) install.packages("BiocManager"); BiocManager::install(c("AnnotationDbi", "data.table", "DBI", "dplyr", "ggplot2", "IMPCdata", "org.Mm.eg.db", "purrr", "readr", "RMariaDB", "shiny", "stringr", "tibble", "tidyr", "tidyverse"))
-```
 
 ## Authorship Statement for Collaborators of Project
 
