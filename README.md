@@ -2,7 +2,7 @@
 
 Data cleaning, normalised MySQL database and interactive R Shiny dashboard for International Mouse Phenotyping Consortium (IMPC) gene-knockout data, linking phenotype statistics to procedures, parameter groupings, Disease Ontology annotations and cross-species gene homology. Built a data management pipeline for a research collaborator studying how knocking out mouse genes affects phenotype and relates to human disease.
 
-Contents of this repository:
+**Contents of this repository:**
 
 1. `figures/`
 
