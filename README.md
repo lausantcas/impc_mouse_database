@@ -80,6 +80,8 @@ if (!requireNamespace("BiocManager", quietly = TRUE)) install.packages("BiocMana
 
 ## Version Control
 
+In order to follow FAIR principles, an `renv` was created and instructions on how to restore and use the environment with this project can be found within the `renv/` directory.
+
 Software versions used:
 
 - R: R version 4.6.1 (2026-06-24 ucrt) -- "Happy Hop"
