@@ -14,7 +14,7 @@ Contents of this repository:
 
    Contains all scripts including the R script for cleaning the .csv files, R script for cleaning the .txt files, the SQL database creation, R script loading data into database, database queries, SQL database dump file, and the R code for the Shiny dashboard and plots.
 
-## Running the scripts
+## Running the Scripts
 
 Please note that at the beginning of the scripts, the working directory is set so please change this to your own local directory prior to running.
 
@@ -22,12 +22,12 @@ The cleaning scripts have the file locations also on the file import code lines,
 
 The R Shiny dashboard has the working directory set so that it is relative to the file location within this repository for the data.
 
-## Database setup and restore
+## Database Setup and Restore
 
 **Prerequisites:** Make sure MySQL server is installed or running on your machine.
 
 1. Download the dump file from the `scripts` folder or clone this repository.
-2. Open your terminal or command prompt in the folder containing the `.sql` file and run (the script automatically creates and selects `database11`):
+2. Open your terminal or command prompt in the folder containing the `.sql` dump file and run (the script automatically creates and selects `database11`):
   ```bash
   mysql -u <username> -p < database11_dump.sql
   ```
