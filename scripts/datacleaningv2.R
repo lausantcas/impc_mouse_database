@@ -189,8 +189,8 @@ analysis_table <- analysis_table %>% dplyr::select(-file_id)
 
 #check every analysis_id value follows the appropriate format & length
 analysis_table %>% summarise(all(str_detect(analysis_id, "^an[0-9]{10}$"))) %>% pull() #TRUE
-
-
+#SOP says min and max is 15, but also mentions 12 characters long, which corresponds to the data
+#15 was ignored
 
 
 
@@ -760,9 +760,7 @@ duplicate_analysis <- analysis_table %>%
   filter(duplicated(analysis_id) | duplicated(analysis_id, fromLast = TRUE)) #none
 
 
-#write analysis_table into csv file
+#write analysis_table into csv file for loading into database through RStudio
 #turn NA into "NA" string value for loading back into R e.g. for RShiny
-readr::write_csv(analysis_table, "./Group11/analysis_table_R.csv", na = "NA")
-#turn NA into "\N" so they become NULL when loaded in SQL
-readr::write_csv(analysis_table, "./Group11/analysis_table_SQL.csv", na = "\\N")
+readr::write_csv(analysis_table, "./Group11/analysis_table_clean.csv", na = "NA")
 
