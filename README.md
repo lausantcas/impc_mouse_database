@@ -71,14 +71,6 @@ Alternatively, to run the dashboard locally:
 4. Ensure `analysis_table_clean.csv` is accessible.
 5. Open the script in RStudio and click Run App. 
 
-## R Package Dependencies
-
-Run the following command in R to install all required CRAN and Bioconductor packages (tested with **Bioconductor 3.23** / **BiocManager 1.30.27**):
-
-```r
-if (!requireNamespace("BiocManager", quietly = TRUE)) install.packages("BiocManager"); BiocManager::install(c("AnnotationDbi", "data.table", "DBI", "dplyr", "ggplot2", "IMPCdata", "org.Mm.eg.db", "purrr", "readr", "RMariaDB", "shiny", "stringr", "tibble", "tidyr", "tidyverse"))
-```
-
 ## Version Control
 
 In order to follow FAIR principles for reproducibility, a `renv` was created and instructions on how to restore and use the environment with this project can be found within the `renv/` directory.
@@ -108,6 +100,11 @@ R Packages and versions used:
 - tidyr: 1.3.2
 - tidyverse: 2.0.0
 
+Run the following command in R to install all required CRAN and Bioconductor packages (tested with **Bioconductor 3.23** / **BiocManager 1.30.27**):
+
+```r
+if (!requireNamespace("BiocManager", quietly = TRUE)) install.packages("BiocManager"); BiocManager::install(c("AnnotationDbi", "data.table", "DBI", "dplyr", "ggplot2", "IMPCdata", "org.Mm.eg.db", "purrr", "readr", "RMariaDB", "shiny", "stringr", "tibble", "tidyr", "tidyverse"))
+```
 
 ## Authorship Statement for Collaborators of Project
 
