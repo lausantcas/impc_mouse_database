@@ -51,7 +51,13 @@ Alternatively, to run the dashboard locally:
 4. Ensure `analysis_table_clean.csv` is accessible.
 5. Open the script in RStudio and click Run App. 
 
+## R Package Dependencies
 
+Run the following command in R to install all required CRAN and Bioconductor packages (tested with **Bioconductor 3.23** / **BiocManager 1.30.27**):
+
+```r
+if (!requireNamespace("BiocManager", quietly = TRUE)) install.packages("BiocManager"); BiocManager::install(c("AnnotationDbi", "data.table", "DBI", "dplyr", "ggplot2", "IMPCdata", "org.Mm.eg.db", "purrr", "readr", "RMariaDB", "shiny", "stringr", "tibble", "tidyr", "tidyverse"))
+```
 
 ## Version Control
 
