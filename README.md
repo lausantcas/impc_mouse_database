@@ -20,7 +20,7 @@ Please note that at the beginning of the scripts, the working directory is set s
 
 The cleaning scripts have the file locations also on the file import code lines, the cleaned files can already be found in the `metadata` folder, but please also change the directory location if running these scripts.
 
-The R Shiny dashboard has the working directory set so that it is relative to the file location within this repository for the data.
+The R Shiny dashboard imports the data file for visualisation relative to the file paths within this repository.
 
 ## Database Setup and Restore
 
