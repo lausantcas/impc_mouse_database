@@ -20,8 +20,8 @@
  * 		HGNC_ID_human
  * 		human_gene_name
  * 		human_gene_symbol
- * 		vervet_agm_gene_name
- * 		vervet_agm_gene_stable_id
+ * 		vervet_amg_gene_name
+ * 		vervet_amg_gene_stable_id
  * 		last_ancestor_jt
  * 		mouse
  * 		lacZ_status
@@ -30,7 +30,7 @@
  * 		IMPC_parameter_description
  * 5. Creation of layer 3 tables
  * 		human
- * 		vervet_agm
+ * 		vervet_amg
  * 		species_homology
  * 		lacZ	
  * 		parameter_group
@@ -193,32 +193,32 @@ create table if not exists human_gene_symbol (
 	primary key(human_gene_symbol_pk)
 );
 
-#vervet_agm_gene_name
-create table if not exists vervet_agm_gene_name (
-	vervet_agm_gene_name_pk INTEGER not null auto_increment unique,
-	vervet_agm_gene_name VARCHAR(255) not null unique,
-	primary key(vervet_agm_gene_name_pk)
+#vervet_amg_gene_name
+create table if not exists vervet_amg_gene_name (
+	vervet_amg_gene_name_pk INTEGER not null auto_increment unique,
+	vervet_amg_gene_name VARCHAR(255) not null unique,
+	primary key(vervet_amg_gene_name_pk)
 );
 
-#vervet_agm_gene_stable_id
-create table if not exists vervet_agm_gene_stable_id (
-	vervet_agm_gene_stable_id_pk INTEGER not null auto_increment unique,
-	vervet_agm_gene_stable_id VARCHAR(18) not null unique, #standard max value for non-human gene stable IDs
-	primary key(vervet_agm_gene_stable_id_pk)
+#vervet_amg_gene_stable_id
+create table if not exists vervet_amg_gene_stable_id (
+	vervet_amg_gene_stable_id_pk INTEGER not null auto_increment unique,
+	vervet_amg_gene_stable_id VARCHAR(18) not null unique, #standard max value for non-human gene stable IDs
+	primary key(vervet_amg_gene_stable_id_pk)
 );
 
 #last_ancestor_jt
 create table if not exists last_ancestor_jt (
 	last_ancestor_jt_pk INTEGER not null auto_increment unique,
 	last_common_ancestor_with_human INTEGER,
-	last_common_ancestor_with_vervet_agm INTEGER,
+	last_common_ancestor_with_vervet_amg INTEGER,
 	human_homology_type INTEGER,
-	vervet_agm_homology_type INTEGER,
+	vervet_amg_homology_type INTEGER,
 	primary key(last_ancestor_jt_pk),
 	foreign key(last_common_ancestor_with_human) references last_common_ancestor(last_common_ancestor_pk),
-	foreign key(last_common_ancestor_with_vervet_agm) references last_common_ancestor(last_common_ancestor_pk),
+	foreign key(last_common_ancestor_with_vervet_amg) references last_common_ancestor(last_common_ancestor_pk),
 	foreign key(human_homology_type) references homology_type(homology_type_pk),
-	foreign key(vervet_agm_homology_type) references homology_type(homology_type_pk)
+	foreign key(vervet_amg_homology_type) references homology_type(homology_type_pk)
 );
 
 #mouse
@@ -310,19 +310,19 @@ create table if not exists human (
 	foreign key(DO_association_pk) references DO_association_jt(DO_association_pk)
 );
 
-#vervet_agm
-create table if not exists vervet_agm (
-	vervet_agm_pk INTEGER not null auto_increment unique,
+#vervet_amg
+create table if not exists vervet_amg (
+	vervet_amg_pk INTEGER not null auto_increment unique,
 	mouse_pk INTEGER not null,
 	last_common_ancestor_pk INTEGER,
-	vervet_agm_gene_stable_id_pk INTEGER,
-	vervet_agm_gene_name INTEGER,
-	percent_target_vervet_agm_gene_identical_query FLOAT,
-	primary key(vervet_agm_pk),
+	vervet_amg_gene_stable_id_pk INTEGER,
+	vervet_amg_gene_name INTEGER,
+	percent_target_vervet_amg_gene_identical_query FLOAT,
+	primary key(vervet_amg_pk),
 	foreign key(mouse_pk) references mouse(mouse_pk),
 	foreign key(last_common_ancestor_pk) references last_ancestor_jt(last_ancestor_jt_pk),
-	foreign key(vervet_agm_gene_stable_id_pk) references vervet_agm_gene_stable_id(vervet_agm_gene_stable_id_pk),
-	foreign key(vervet_agm_gene_name) references vervet_agm_gene_name(vervet_agm_gene_name_pk)
+	foreign key(vervet_amg_gene_stable_id_pk) references vervet_amg_gene_stable_id(vervet_amg_gene_stable_id_pk),
+	foreign key(vervet_amg_gene_name) references vervet_amg_gene_name(vervet_amg_gene_name_pk)
 );
 
 #species_homology
