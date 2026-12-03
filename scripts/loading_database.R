@@ -203,12 +203,12 @@ human_gene_name_lk <- fill_lookup("human_gene_name", "human_gene_name",
 human_gene_symbol_lk <- fill_lookup("human_gene_symbol", "human_gene_symbol",
                                     c(disease_info$`Human Gene Symbol`, bespokeTask_hml$`Human gene name`)) #human gene name in bespoke is actually human symbol, this was a mistake in naming by the creator of the dataset
 
-#vervet_amg_gene_name
-vervet_amg_gene_name_lk <- fill_lookup("vervet_amg_gene_name", "vervet_amg_gene_name",
+#vervet_agm_gene_name
+vervet_agm_gene_name_lk <- fill_lookup("vervet_agm_gene_name", "vervet_agm_gene_name",
                                        bespokeTask_hml$`Vervet-AGM gene name`)
 
-#vervet_amg_gene_stable_id
-vervet_amg_gene_stable_id_lk <- fill_lookup("vervet_amg_gene_stable_id", "vervet_amg_gene_stable_id",
+#vervet_agm_gene_stable_id
+vervet_agm_gene_stable_id_lk <- fill_lookup("vervet_agm_gene_stable_id", "vervet_agm_gene_stable_id",
                                             bespokeTask_hml$`Vervet-AGM gene stable ID`)
 
 #last_ancestor_jt
@@ -220,12 +220,12 @@ bespokeTask_hml$vervet_homology_pk <- pk_for(homology_type_lk, bespokeTask_hml$`
 
 lca_cols <- c("human_lca_pk", "vervet_lca_pk", "human_homology_pk", "vervet_homology_pk") #hold all columns in same place
 lca_unique_cols <- unique(bespokeTask_hml[, lca_cols]) #filter out to only hold the unique combinations of all the relationships between these columns to reduce repetitions and simplify data held
-names(lca_unique_cols) <- c("last_common_ancestor_with_human", "last_common_ancestor_with_vervet_amg",
-                            "human_homology_type", "vervet_amg_homology_type") #change the names of the columns to match those in the SQL
+names(lca_unique_cols) <- c("last_common_ancestor_with_human", "last_common_ancestor_with_vervet_agm",
+                            "human_homology_type", "vervet_agm_homology_type") #change the names of the columns to match those in the SQL
 append_rows("last_ancestor_jt", lca_unique_cols) #append all the rows to the SQL
 
   #after unique(), last_ancestor_jt holds each combination once, and MySQL has given each one a key. 
-  #every row of the bespokeTask_hml data now needs to know which combination key it belongs to, so that human, vervet_amg and species_homology tables can point to it.
+  #every row of the bespokeTask_hml data now needs to know which combination key it belongs to, so that human, vervet_agm and species_homology tables can point to it.
 last_ancestor_jt_lk <- dbReadTable(con, "last_ancestor_jt")
 make_key <- function(df) paste(df[[1]], df[[2]], df[[3]], df[[4]], sep = "|") #creates a function to reduce errors
                                                                               #function takes the combinations of each column and combines them, separated by | into a single cell per row, eg. "3|3|1|1"
@@ -313,15 +313,15 @@ append_rows("human", data.frame(
 ))
 
 
-#vervet_amg
+#vervet_agm
 vervet_rows <- bespokeTask_hml[!is.na(bespokeTask_hml$`Vervet-AGM gene stable ID`), ] #store only unique vervet gene stable ids to filter out missing values
 vervet_rows <- vervet_rows[!duplicated(vervet_rows[, c("Gene stable ID", "Vervet-AGM gene stable ID")]), ] #removes duplicates
-append_rows("vervet_amg", data.frame(
+append_rows("vervet_agm", data.frame(
   mouse_pk = vervet_rows$mouse_pk,
   last_common_ancestor_pk = vervet_rows$ancestry_pk,
-  vervet_amg_gene_stable_id_pk = pk_for(vervet_amg_gene_stable_id_lk, vervet_rows$`Vervet-AGM gene stable ID`),
-  vervet_amg_gene_name = pk_for(vervet_amg_gene_name_lk, vervet_rows$`Vervet-AGM gene name`),
-  percent_target_vervet_amg_gene_identical_query = vervet_rows$`%id. target Vervet-AGM gene identical to query gene`
+  vervet_agm_gene_stable_id_pk = pk_for(vervet_agm_gene_stable_id_lk, vervet_rows$`Vervet-AGM gene stable ID`),
+  vervet_agm_gene_name = pk_for(vervet_agm_gene_name_lk, vervet_rows$`Vervet-AGM gene name`),
+  percent_target_vervet_agm_gene_identical_query = vervet_rows$`%id. target Vervet-AGM gene identical to query gene`
 ))
 
 

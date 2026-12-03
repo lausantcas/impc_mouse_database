@@ -189,7 +189,7 @@ bespoke_column7[!is.na(bespoke_column7) & !grepl("^[A-Za-z0-9()._-]+$", bespoke_
 #met requirements, no further action required
 
 
-#COLUMN 8 - Vervet-AMG Gene Stable ID
+#COLUMN 8 - Vervet-AGM Gene Stable ID
 bespoke_column8 <- bespokeTask_clean$`Vervet-AGM gene stable ID`
 bespoke_column8[!is.na(bespoke_column8) & nchar(bespoke_column8) != 18] #check meets length requirement
 #met the length requirements so no further action required
@@ -198,7 +198,7 @@ all(str_detect(bespoke_column8, vervet_pattern), na.rm = TRUE) #returns TRUE if 
 #met the requirements for formatting so no further action required
 
 
-#COLUMN 9 - Vervet-AMG Gene Name
+#COLUMN 9 - Vervet-AGM Gene Name
 bespoke_column9 <- bespokeTask_clean$`Vervet-AGM gene name`
 bespoke_column9[!is.na(bespoke_column9) & nchar(bespoke_column9) > 15] #checks max length requirement
 #met the length requirements so no further action required
@@ -206,13 +206,13 @@ bespoke_column9[!is.na(bespoke_column9) & !grepl("^[A-Za-z0-9_-]+$", bespoke_col
 #met the formatting requirements, no further action required
 
 
-#COLUMN 10 - Last common ancestor with Vervet-AMG
+#COLUMN 10 - Last common ancestor with Vervet-AGM
 bespokeTask_column10 <- bespokeTask_clean$`Last common ancestor with Vervet-AGM`
 unique(bespokeTask_column10) #visual check of all unique values stored in column to check for typos
 bespokeTask_column10 <- sub("^(.)", "\\U\\1", bespokeTask_column10, perl = TRUE) #capitalizes the first letter stored in each data point of the column
 
 
-#COLUMN 11 - Vervet-AMG Homology Type
+#COLUMN 11 - Vervet-AGM Homology Type
 bespoke_column11 <- bespokeTask_clean$`Vervet-AGM homology type`
 bespoke_column11[!is.na(bespoke_column11) & !grepl("^[A-Za-z0-9_]+$", bespoke_column11)] #check that all values stored only contain alphanumeric values and underscores
 #met the formatting requirements so no further action required
