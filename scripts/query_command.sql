@@ -56,9 +56,9 @@ select distinct
     ht_h.homology_type as human_homology_type,
     lca_h.last_common_ancestor as human_lca,
     h.percent_target_human_gene_identical_query as human_pct_identity,
-    vgs.vervet_amg_gene_stable_id as vervet_ensembl_id,
+    vgs.vervet_agm_gene_stable_id as vervet_ensembl_id,
     ht_v.homology_type as vervet_homology_type,
-    v.percent_target_vervet_amg_gene_identical_query as vervet_pct_identity,
+    v.percent_target_vervet_agm_gene_identical_query as vervet_pct_identity,
     sh.species_name as extra_species,
     sh.species_gene_stable_ID as extra_species_gene_id,
     sh.percent_target_gene_identical_query as extra_species_pct_identity
@@ -74,10 +74,10 @@ left join HGNC_ID_human hgnc on h.HGNC_ID_human_pk = hgnc.HGNC_ID_human_pk
 left join last_ancestor_jt la_h on h.last_common_ancestor_pk = la_h.last_ancestor_jt_pk
 left join homology_type ht_h on la_h.human_homology_type = ht_h.homology_type_pk
 left join last_common_ancestor lca_h on la_h.last_common_ancestor_with_human = lca_h.last_common_ancestor_pk
-left join vervet_amg v on m.mouse_pk = v.mouse_pk
-left join vervet_amg_gene_stable_id vgs on v.vervet_amg_gene_stable_id_pk = vgs.vervet_amg_gene_stable_id_pk
+left join vervet_agm v on m.mouse_pk = v.mouse_pk
+left join vervet_agm_gene_stable_id vgs on v.vervet_agm_gene_stable_id_pk = vgs.vervet_agm_gene_stable_id_pk
 left join last_ancestor_jt la_v on v.last_common_ancestor_pk = la_v.last_ancestor_jt_pk
-left join homology_type ht_v on la_v.vervet_amg_homology_type = ht_v.homology_type_pk
+left join homology_type ht_v on la_v.vervet_agm_homology_type = ht_v.homology_type_pk
 left join species_homology sh on m.mouse_pk = sh.mouse_pk
 where mg.mouse_gene_name_symbol in ('Cog2', 'Myof', 'Lpcat2b', 'Ifng', 'Tspyl2') #selects and constrains to the genes of interset to query -> change these to the name of other genes to alter query command in the future 
 order by mg.mouse_gene_name_symbol; #will show query of the five target genes in alphabetical order 
