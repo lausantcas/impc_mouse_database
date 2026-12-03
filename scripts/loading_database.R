@@ -3,7 +3,7 @@ library(RMariaDB)
 library(dplyr)
 library(readr)
 
-setwd("~/Documents/UNI/KCL/DATA CLEANING & MANAGEMENT/COURSEWORK/R_CODE/") #change to own working directory
+setwd("scripts/") #change to own working directory
 
 
 
@@ -48,16 +48,16 @@ read_clean <- function(file) {
 
 #pass this function to all files to import with clean NAs
 #TXT files
-disease_info <- read_clean("./CLEANED/disease_info_clean.csv") #change the file locations as applies after setwd
-bespokeTask_hml <- read_clean("./CLEANED/bespokeTask_clean.csv")
-impc_parameter <- read_clean("./CLEANED/impc_parameter_description_clean.csv")
-impc_procedure <- read_clean("./CLEANED/impc_procedure_clean.csv")
+disease_info <- read_clean("./metadata/disease_info_clean.csv") #change the file locations as applies after setwd
+bespokeTask_hml <- read_clean("./metadata/bespokeTask_clean.csv")
+impc_parameter <- read_clean("./metadata/impc_parameter_description_clean.csv")
+impc_procedure <- read_clean("./metadata/impc_procedure_clean.csv")
 
-collab_query_genes <- read.csv("group11_query_genes.csv", header = FALSE, 
+collab_query_genes <- read.csv("./metadata/group11_query_genes.csv", header = FALSE, 
                                col.names = c("Gene Symbol"), check.names = FALSE) #used this here instead as the original file was correctly formatted and only needed import and to add column name
 
 #CSV files
-analysis_csvs <- read_clean("./CLEANED/analysis_table_clean.csv")
+analysis_csvs <- read_clean("./metadata/analysis_table_clean.csv")
 
 
 
